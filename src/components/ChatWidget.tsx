@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import { goal } from '@/lib/metrika'
 import { formatPhone } from '@/lib/phone'
 import { addOrder } from '@/lib/orders-client'
 import { TgNotify } from './TgNotify'

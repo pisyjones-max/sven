@@ -86,7 +86,7 @@ export function RegisterForm({ catSlugs, src, defaultCats, person }: { catSlugs?
       )}
       {!needCode && cap.widget}
       {err && <p className="err">{err}</p>}
-      <button className="btn" disabled={busy || (cap.enabled && !needCode && !cap.token)}>{busy ? 'Создаём…' : needCode ? 'Подтвердить и создать' : 'Стать партнёром'}</button>
+      <button className="btn" disabled={busy || (cap.enabled && !needCode && !cap.token)}>{busy ? 'Создаём…' : needCode ? 'Подтвердить и создать' : 'Начать получать заказы'}</button>
       <p className="muted small">Нажимая кнопку, вы соглашаетесь с <Link href="/privacy">политикой обработки данных</Link>. Платите только за принятые заявки.</p>
     </form>
   )

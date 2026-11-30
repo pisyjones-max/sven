@@ -13,7 +13,7 @@ export function Header() {
           <Link href={`/${KIND_LABEL.uslugi.path}`}>Услуги</Link>
           <Link href={`/${KIND_LABEL.katalog.path}`}>Каталог</Link>
           <OrdersLink />
-          <Link href="/partner/register" className="btn sm">Для компаний</Link>
+          <Link href="/partner/register" className="btn sm">Начать получать заказы</Link>
         </nav>
       </div>
     </header>
@@ -39,9 +39,9 @@ export function Footer() {
           </div>
           <div>
             <b>Компаниям</b>
-            <Link href="/master">Мастерам: получать заявки</Link>
+            <Link href="/master">Начать получать заказы</Link>
             <Link href="/helper">Помогать соседям и подрабатывать</Link>
-            <Link href="/partner/register">Разместить компанию</Link>
+            <Link href="/partner/register">Начать получать заказы</Link>
             <Link href="/login">Войти по номеру</Link>
             <Link href="/privacy">Политика данных</Link>
           </div>

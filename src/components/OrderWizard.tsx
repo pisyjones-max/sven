@@ -48,8 +48,12 @@ function OrderWizardInner({ cat: catProp, city: cityProp, slug, cats, title = 'Ð
   const pos = needCat ? step + 1 : step
   const list = (cats ? CATEGORIES.filter(c => cats.includes(c.slug)) : CATEGORIES).slice().sort((a, b) => Number(!!b.hot) - Number(!!a.hot))
 
-  function pickCat(s: string) { setCat(s); setAnswers({}); setStep(1) }
-  function pickAnswer(id: string, v: string) { setAnswers(a => ({ ...a, [id]: v })); setStep(s => s + 1) }
+  const [started, setStarted] = useState(false)
+  const markStart = () => { if (!started) { setStarted(true); goal('wizard_start') } }
+  useEffect(() => { if (step === contactStep) goal('wizard_contact') }, [step, contactStep])
+
+  function pickCat(s: string) { markStart(); setCat(s); setAnswers({}); setStep(1) }
+  function pickAnswer(id: string, v: string) { markStart(); setAnswers(a => ({ ...a, [id]: v })); setStep(s => s + 1) }
   function back() { setStep(s => Math.max(first, s - 1)) }
 
   async function send(e: React.SyntheticEvent) {
@@ -69,6 +73,7 @@ function OrderWizardInner({ cat: catProp, city: cityProp, slug, cats, title = 'Ð
           addOrder({ id: j.id, slug })
           window.dispatchEvent(new CustomEvent('doma-chat-started', { detail: { slug } }))
           goal('lead_sent', { form: 'chat' })
+          goal('chat_started')
           setDone({ sent: [], chat: true })
         } else {
           for (const s of j.sent as Sent[]) { try { localStorage.setItem(`doma-chat:${s.slug}`, s.convId) } catch { /* ok */ } addOrder({ id: s.convId, slug: s.slug }) }

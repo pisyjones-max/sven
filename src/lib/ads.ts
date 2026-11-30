@@ -8,12 +8,13 @@ export interface Ad {
   href: string
   icon: string
   theme: 'orange' | 'navy' | 'green'
+  cats?: string[] // только в этих категориях (не задано = везде)
   demo?: boolean // пример рекламы: виден только при SEED_DEMO=1
 }
 
 // Рекламные места. Собственная реклама PLATFORMA есть всегда, примеры чужой рекламы только в демо-режиме.
 export const ADS: Ad[] = [
-  { id: 'platforma', slots: ['wide', 'side'], brand: 'PLATFORMA', icon: '🏠', theme: 'orange',
+  { id: 'platforma', slots: ['wide', 'side'], brand: 'PLATFORMA', cats: ['krovlya', 'zabor', 'garazh', 'parkovka-plitka'], icon: '🏠', theme: 'orange',
     title: 'Кровельные материалы для вашего дома',
     text: 'Металлочерепица, профнастил, водостоки, фасад и утепление. Быстрая доставка на объект или в пункт выдачи.',
     cta: 'Перейти в каталог', href: 'https://platforma-msk.ru' },
@@ -33,8 +34,8 @@ export const ADS: Ad[] = [
 
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)
 
-export function pickAd(slot: 'wide' | 'side', seed: string, n = 0): Ad | null {
+export function pickAd(slot: 'wide' | 'side', seed: string, n = 0, cat?: string): Ad | null {
   const demo = process.env.SEED_DEMO === '1'
-  const list = ADS.filter(a => a.slots.includes(slot) && (!a.demo || demo))
+  const list = ADS.filter(a => a.slots.includes(slot) && (!a.demo || demo) && (!a.cats || (!!cat && a.cats.includes(cat))))
   return list.length ? list[(hash(seed) + n) % list.length] : null
 }

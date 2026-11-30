@@ -126,7 +126,7 @@ export default async function PartnerPage({ params }: P) {
               <ClaimForm slug={p.slug} />
             </div>
           )}
-          <AdBanner slot="side" seed={p.slug} />
+          <AdBanner slot="side" seed={p.slug} cat={p.cats.find(c => ['krovlya', 'zabor', 'garazh', 'parkovka-plitka'].includes(c))} />
         </aside>
       </div>
     </>

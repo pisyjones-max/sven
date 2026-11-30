@@ -1,9 +1,8 @@
 import Link from 'next/link'
-import { CATEGORIES, KIND_LABEL, catHref, catsOfKindSorted, hotNow, seasonTitle } from '@/lib/catalog'
+import { CATEGORIES, KIND_LABEL, catHref, catsOfKindSorted, hotNow, activeNow } from '@/lib/catalog'
 import { listPublicPartners } from '@/lib/store'
 import { catStats } from '@/lib/catstats'
 import { SearchBox } from '@/components/SearchBox'
-import { AdBanner } from '@/components/AdBanner'
 import { OrderWizard } from '@/components/OrderWizard'
 import { CatCard } from '@/components/CatCard'
 import { Scroller } from '@/components/Scroller'
@@ -13,8 +12,10 @@ export const revalidate = 60
 export default async function Home() {
   const stats = catStats(await listPublicPartners().catch(() => []))
   const hot = hotNow()
-  const hotSlugs = new Set(hot.map(c => c.slug))
-  const others = catsOfKindSorted('uslugi').filter(c => !hotSlugs.has(c.slug))
+  let now = activeNow().slice(0, 6)
+  if (now.length < 3) now = [...now, ...hot.filter(c => !now.some(n => n.slug === c.slug))].slice(0, Math.max(6, now.length)).slice(0, 6)
+  const nowSlugs = new Set(now.map(c => c.slug))
+  const others = catsOfKindSorted('uslugi').filter(c => !nowSlugs.has(c.slug))
   const card = (c: (typeof CATEGORIES)[number], tag?: string) => <CatCard key={c.slug} cat={c} count={stats[c.slug]?.count ?? 0} rating={stats[c.slug]?.rating ?? null} tag={tag} />
   return (
     <>
@@ -27,9 +28,6 @@ export default async function Home() {
           <h1>Услуги для дома и участка в Подмосковье</h1>
           <p>Мастера вашего района отвечают в чате. Платите исполнителю напрямую, наличными или переводом, без предоплаты платформе.</p>
           <SearchBox />
-          <div className="quick">
-            {hot.slice(0, 5).map(c => <Link key={c.slug} href={catHref(c)} className="quick-i">{c.title}</Link>)}
-          </div>
           <ul className="trust">
             <li>Без регистрации</li>
             <li>Ответ в чате на сайте</li>
@@ -40,10 +38,9 @@ export default async function Home() {
 
       <section>
         <div className="sec-head">
-          <h2>Нужен мастер срочно</h2>
-          <span className="muted small">{seasonTitle()}</span>
+          <h2>Сейчас актуально</h2>
         </div>
-        <Scroller>{hot.map((c, i) => card(c, i === 0 ? 'Сейчас в сезоне' : undefined))}</Scroller>
+        <Scroller>{now.map((c, i) => card(c, i === 0 ? 'Сейчас в сезоне' : undefined))}</Scroller>
       </section>
 
 
@@ -63,29 +60,12 @@ export default async function Home() {
       {others.length > 0 && (
         <section>
           <div className="sec-head">
-            <h2>Ещё для дома и участка</h2>
+            <h2>Ещё для дома</h2>
             <Link href={`/${KIND_LABEL.uslugi.path}`}>Все услуги →</Link>
           </div>
           <Scroller>{others.map(c => card(c))}</Scroller>
         </section>
       )}
-
-      <section>
-        <div className="sec-head">
-          <h2>Дома и застройщики</h2>
-          <Link href={`/${KIND_LABEL.zastroyshchiki.path}`}>Все →</Link>
-        </div>
-        <Scroller>{catsOfKindSorted('zastroyshchiki').map(c => card(c))}</Scroller>
-      </section>
-
-      <section>
-        <h2>Как это работает</h2>
-        <div className="steps3">
-          <div><span>1</span><b>Выбираете</b><p>Услугу и район: септик, мусор, покос, снег.</p></div>
-          <div><span>2</span><b>Пишете</b><p>В чат компании или одной заявкой сразу нескольким.</p></div>
-          <div><span>3</span><b>Договариваетесь</b><p>Мастер называет цену и время, платите ему напрямую.</p></div>
-        </div>
-      </section>
 
       <section className="loy-home">
         <div>
@@ -99,7 +79,14 @@ export default async function Home() {
         </ul>
       </section>
 
-      <AdBanner slot="wide" seed="home" n={1} />
+      <section>
+        <h2>Как это работает</h2>
+        <div className="steps3">
+          <div><span>1</span><b>Выбираете</b><p>Услугу и район: септик, мусор, покос, снег.</p></div>
+          <div><span>2</span><b>Пишете</b><p>В чат компании или одной заявкой сразу нескольким.</p></div>
+          <div><span>3</span><b>Договариваетесь</b><p>Мастер называет цену и время, платите ему напрямую.</p></div>
+        </div>
+      </section>
 
       <section className="biz">
         <div>
@@ -111,9 +98,16 @@ export default async function Home() {
             <li>Платите только за принятые заявки</li>
           </ul>
         </div>
-        <Link className="btn big" href="/partner/register">Разместить компанию</Link>
+        <Link className="btn big" href="/partner/register">Начать получать заказы</Link>
       </section>
 
+      <section>
+        <div className="sec-head">
+          <h2>Дома и застройщики</h2>
+          <Link href={`/${KIND_LABEL.zastroyshchiki.path}`}>Все →</Link>
+        </div>
+        <Scroller>{catsOfKindSorted('zastroyshchiki').map(c => card(c))}</Scroller>
+      </section>
     </>
   )
 }

@@ -50,7 +50,7 @@ export function CatalogView({ cat, city, partners, q = '', page = 1, pages = 1, 
                   <PartnerCard p={p} />
                 </div>
               ))}
-              <AdBanner slot="wide" seed={`${path}-inline`} />
+              <AdBanner slot="wide" seed={`${path}-inline`} cat={cat.slug} />
               {pages > 1 && (
                 <nav className="pager" aria-label="Страницы">
                   {page > 1 ? <Link className="btn ghost sm" href={href(page - 1)} rel="prev">← Назад</Link> : <span />}
@@ -66,9 +66,8 @@ export function CatalogView({ cat, city, partners, q = '', page = 1, pages = 1, 
               <div className="card empty">
                 <h3>Компаний в этом разделе пока нет</h3>
                 <p>Вы {cat.kind === 'uslugi' ? 'исполнитель' : 'застройщик'}? Станьте первым: регистрация занимает минуту.</p>
-                <Link className="btn" href="/partner/register">Стать партнёром</Link>
+                <Link className="btn" href="/partner/register">Начать получать заказы</Link>
               </div>
-              <AdBanner slot="wide" seed={`${path}-inline`} />
             </>
           )}
         </div>

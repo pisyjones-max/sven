@@ -17,27 +17,27 @@ export const CATEGORIES: Category[] = [
     blurb: 'Строительные компании и бригады, которые строят дом по вашему проекту или по типовому проекту на вашем участке.' },
   { slug: 'gotovye-doma', kind: 'zastroyshchiki', title: 'Готовые дома и коттеджи', h1: 'Готовые дома и коттеджи на продажу', lead: 1000,
     blurb: 'Дома, которые уже построены и продаются: от дач до коттеджей с отделкой. Пишите продавцу напрямую.' },
-  { slug: 'zabor', kind: 'uslugi', title: 'Забор: установка и замена', h1: 'Установка и замена забора', lead: 300,
+  { slug: 'zabor', kind: 'uslugi', months: [3,4,5,6,7,8,9,10,11], peak: [4,5,6,9], title: 'Забор: установка и замена', h1: 'Установка и замена забора', lead: 300,
     blurb: 'Заборы из профнастила, штакетника, сетки и сварные: монтаж под ключ или замена старого.' },
-  { slug: 'krovlya', kind: 'uslugi', title: 'Кровля: монтаж и ремонт', h1: 'Монтаж и ремонт кровли', lead: 400,
+  { slug: 'krovlya', kind: 'uslugi', months: [3,4,5,6,7,8,9,10], peak: [4,5,6], title: 'Кровля: монтаж и ремонт', h1: 'Монтаж и ремонт кровли', lead: 400,
     blurb: 'Монтаж кровли с нуля, ремонт протечек, замена покрытия, водостоки.' },
-  { slug: 'garazh', kind: 'uslugi', title: 'Гараж и навес', h1: 'Строительство гаража и навеса', lead: 400,
+  { slug: 'garazh', kind: 'uslugi', months: [4,5,6,7,8,9,10], peak: [5,6,7,8], title: 'Гараж и навес', h1: 'Строительство гаража и навеса', lead: 400,
     blurb: 'Гаражи, навесы для авто и хозблоки: каркасные, из блоков и металлоконструкций.' },
-  { slug: 'parkovka-plitka', kind: 'uslugi', title: 'Парковка и дорожки плиткой', h1: 'Укладка плитки: парковка и дорожки', lead: 300,
+  { slug: 'parkovka-plitka', kind: 'uslugi', months: [5,6,7,8,9,10], peak: [5,6,7,8], title: 'Парковка и дорожки плиткой', h1: 'Укладка плитки: парковка и дорожки', lead: 300,
     blurb: 'Мощение парковки, дорожек и площадок тротуарной плиткой с основанием и бордюрами.' },
-  { slug: 'pokos-travy', kind: 'uslugi', hot: true, title: 'Покос травы', h1: 'Покос травы и уход за участком', lead: 200,
+  { slug: 'pokos-travy', kind: 'uslugi', months: [5,6,7,8,9], peak: [6,7,8], hot: true, title: 'Покос травы', h1: 'Покос травы и уход за участком', lead: 200,
     blurb: 'Покос травы триммером и косилкой, расчистка заросших участков.' },
-  { slug: 'vyvoz-musora', kind: 'uslugi', hot: true, title: 'Вывоз мусора', h1: 'Вывоз строительного и бытового мусора', lead: 200,
+  { slug: 'vyvoz-musora', kind: 'uslugi', peak: [4,5,6,9,10,11], hot: true, title: 'Вывоз мусора', h1: 'Вывоз строительного и бытового мусора', lead: 200,
     blurb: 'Вывоз мусора после строительства и уборки участка, контейнеры и газель.' },
-  { slug: 'otkachka-septika', kind: 'uslugi', hot: true, title: 'Откачка септиков', h1: 'Откачка септиков и выгребных ям', lead: 200,
+  { slug: 'otkachka-septika', kind: 'uslugi', months: [3,4,5,6,7,8,9,10,11], peak: [4,5,9,10], hot: true, title: 'Откачка септиков', h1: 'Откачка септиков и выгребных ям', lead: 200,
     blurb: 'Откачка септиков, выгребных ям и очистных, выезд ассенизатора на участок.' },
-  { slug: 'uborka-snega', kind: 'uslugi', hot: true, title: 'Уборка снега', h1: 'Уборка снега и чистка крыш', lead: 200,
+  { slug: 'uborka-snega', kind: 'uslugi', months: [11,12,1,2,3], peak: [12,1,2], hot: true, title: 'Уборка снега', h1: 'Уборка снега и чистка крыш', lead: 200,
     blurb: 'Расчистка участка и подъездов от снега, чистка кровли от снега и наледи.' },
-  { slug: 'uborka-uchastka', kind: 'uslugi', hot: true, title: 'Уборка и расчистка участка', h1: 'Уборка и расчистка участка', lead: 200,
+  { slug: 'uborka-uchastka', kind: 'uslugi', months: [4,5,6,9,10,11], peak: [4,5,10], hot: true, title: 'Уборка и расчистка участка', h1: 'Уборка и расчистка участка', lead: 200,
     blurb: 'Расчистка заросшего участка, вывоз веток и листвы, уборка территории после зимы или стройки.' },
   { slug: 'pomosch-sosedu', kind: 'uslugi', title: 'Помощь по соседству', h1: 'Помощь по соседству: любые поручения', lead: 0,
     blurb: 'Привезти или забрать, помочь по дому и на участке, отвезти человека: поручения, которые готов выполнить сосед или обычный человек рядом.' },
-  { slug: 'spil-derevev', kind: 'uslugi', hot: true, title: 'Спил деревьев', h1: 'Спил и удаление деревьев', lead: 300,
+  { slug: 'spil-derevev', kind: 'uslugi', months: [10,11,12,1,2,3,4], peak: [11,12,1,2,3], hot: true, title: 'Спил деревьев', h1: 'Спил и удаление деревьев', lead: 300,
     blurb: 'Спил и удаление деревьев, обрезка веток, вывоз и распил на дрова.' },
   { slug: 'remont-i-stroitelstvo', kind: 'uslugi', title: 'Ремонт и строительство: другие работы', h1: 'Ремонт и строительство: мастера и бригады', lead: 0,
     blurb: 'Мастера и бригады по ремонту и строительству, чьих работ нет в быстрых услугах: антенны, бетон, алмазное сверление, альтернативная энергия и другое.' },
@@ -106,4 +106,12 @@ export function hotNow(date = new Date()): Category[] {
 export const seasonTitle = (date = new Date()) => {
   const m = date.getMonth() + 1
   return m >= 11 || m <= 3 ? 'Зима: снег, септик, мусор' : m >= 5 && m <= 9 ? 'Лето: покос, участок, деревья' : 'Межсезонье: уборка участка, септик к зиме'
+}
+
+// Что актуально сейчас: месяц по Москве, сначала пиковые
+export function activeNow(month?: number): Category[] {
+  const m = month ?? Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Moscow', month: 'numeric' }).format(new Date()))
+  const list = catsOfKind('uslugi').filter(c => !c.months || c.months.includes(m))
+  const pk = (c: Category) => Number(!!c.peak?.includes(m))
+  return list.map((c, i) => ({ c, i })).sort((a, b) => pk(b.c) - pk(a.c) || a.i - b.i).map(x => x.c)
 }

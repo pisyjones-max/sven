@@ -1,7 +1,7 @@
 import { Ad, pickAd } from '@/lib/ads'
 
-export function AdBanner({ slot, seed, n = 0 }: { slot: 'wide' | 'side'; seed: string; n?: number }) {
-  const ad: Ad | null = pickAd(slot, seed, n)
+export function AdBanner({ slot, seed, n = 0, cat }: { slot: 'wide' | 'side'; seed: string; n?: number; cat?: string }) {
+  const ad: Ad | null = pickAd(slot, seed, n, cat)
   if (!ad) return null
   const external = ad.href.startsWith('http')
   return (
