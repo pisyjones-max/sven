@@ -309,5 +309,5 @@ export async function complainConv(convId: string, partnerId: string, reason: st
 }
 
 export async function listPublicPartners(): Promise<Partner[]> {
-  return (await listPartners()).filter(p => !p.system)
+  return (await listPartners()).filter(p => !p.system && !p.demo)
 }

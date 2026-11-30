@@ -2,7 +2,7 @@ export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? 'Платформ�
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
+  'https://uslug.platforma-msk.ru'
 ).replace(/\/$/, '')
 
 export const TG_BOT = process.env.NEXT_PUBLIC_TG_BOT ?? ''

@@ -77,6 +77,10 @@ export const CITIES: City[] = [
 export const getCategory = (slug: string) => CATEGORIES.find(c => c.slug === slug)
 export const getCity = (slug: string) => CITIES.find(c => c.slug === slug)
 export const catsOfKind = (kind: Kind) => CATEGORIES.filter(c => c.kind === kind)
+// Посадочные «услуга × город» с меньшим числом компаний: noindex и не в sitemap
+export const MIN_LANDING_PARTNERS = 3
+export const thinLanding = (c: Category, n: number) => (c.kind === 'uslugi' || c.kind === 'katalog') && n < MIN_LANDING_PARTNERS
+
 export const catHref = (c: Category, citySlug?: string) =>
   `/${KIND_LABEL[c.kind].path}/${c.slug}${citySlug ? `/${citySlug}` : ''}`
 
