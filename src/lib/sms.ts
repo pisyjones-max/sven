@@ -30,7 +30,7 @@ export async function smsLeadAlert(p: { id: string; phone: string; token: string
   const last = await kvGet<number>(`smslead:${p.id}`)
   if (last && Date.now() - last < 10 * 60_000) return 'throttled'
   await kvSet(`smslead:${p.id}`, Date.now())
-  const ok = await sendSms(p.phone, `Платформа домов: новая заявка (${catTitle}). Открыть: ${siteUrl}/cabinet/${p.token}`)
+  const ok = await sendSms(p.phone, `На районе: новая заявка (${catTitle}). Открыть: ${siteUrl}/cabinet/${p.token}`)
   return ok ? 'sent' : 'failed'
 }
 
@@ -53,7 +53,7 @@ export async function issueCode(phone: string, ip: string): Promise<{ ok: true; 
   if (!(await bump(`smsh:${phone}`, 5, 3600_000)) || !(await bump(`smsip:${ip}`, 20, 3600_000))) return { ok: false, error: 'limit' }
   const code = String(randomInt(100000, 1000000))
   await kvSet(`smscode:${phone}`, { h: hash(phone, code), exp: Date.now() + 10 * 60_000, tries: 0, sentAt: Date.now() } satisfies CodeRec)
-  if (!(await sendSms(phone, `Платформа домов: код ${code}. Никому не сообщайте.`))) return { ok: false, error: 'send_failed' }
+  if (!(await sendSms(phone, `На районе: код ${code}. Никому не сообщайте.`))) return { ok: false, error: 'send_failed' }
   return { ok: true, dev: devMode() ? code : undefined }
 }
 

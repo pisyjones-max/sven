@@ -29,7 +29,7 @@ SITE="http://$(curl -s ifconfig.me):8080"; [ -n "$DOMAIN" ] && SITE="https://$DO
 if [ ! -f "$APP_DIR/.env.production" ]; then
 cat > "$APP_DIR/.env.production" <<ENV
 NEXT_PUBLIC_SITE_URL=$SITE
-NEXT_PUBLIC_SITE_NAME=Платформа домов
+NEXT_PUBLIC_SITE_NAME=На районе
 # Тестовые компании для проверки вида. Перед боевым запуском удалить эту строку.
 SEED_DEMO=1
 DATA_DIR=$DATA_DIR

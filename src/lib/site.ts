@@ -1,4 +1,4 @@
-export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? 'Платформа домов'
+export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? 'На районе'
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ??
