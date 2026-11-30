@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Category, catHref } from '@/lib/catalog'
 
-const plural = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? 'компания' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'компании' : 'компаний')
+export const plural = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? 'компания' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'компании' : 'компаний')
 
 // Крупная карточка раздела с картинкой: название, сколько компаний, рейтинг если он есть
 export function CatCard({ cat, count, rating, tag }: { cat: Category; count: number; rating: number | null; tag?: string }) {

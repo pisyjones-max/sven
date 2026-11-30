@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { CATEGORIES, CITIES, KIND_LABEL, catHref, catsOfKindSorted, hotNow, seasonTitle } from '@/lib/catalog'
+import { CATEGORIES, KIND_LABEL, catHref, catsOfKindSorted, hotNow, seasonTitle } from '@/lib/catalog'
 import { listPublicPartners } from '@/lib/store'
 import { catStats } from '@/lib/catstats'
 import { SearchBox } from '@/components/SearchBox'
@@ -24,7 +24,7 @@ export default async function Home() {
         </div>
         <div className="hero-in">
           <span className="eyebrow">Подмосковье · мастер приедет быстро</span>
-          <h1>Откачка септика, вывоз мусора, покос и уборка снега</h1>
+          <h1>Услуги для дома и участка в Подмосковье</h1>
           <p>Мастера вашего района отвечают в чате. Платите исполнителю напрямую, наличными или переводом, без предоплаты платформе.</p>
           <SearchBox />
           <div className="quick">
@@ -46,7 +46,6 @@ export default async function Home() {
         <Scroller>{hot.map((c, i) => card(c, i === 0 ? 'Сейчас в сезоне' : undefined))}</Scroller>
       </section>
 
-      <AdBanner slot="wide" seed="home" n={0} />
 
       <section className="band">
         <div className="band-text">
@@ -115,10 +114,6 @@ export default async function Home() {
         <Link className="btn big" href="/partner/register">Разместить компанию</Link>
       </section>
 
-      <section>
-        <h2>Районы Подмосковья</h2>
-        <p className="links">{CITIES.map(c => <Link key={c.slug} href={catHref(CATEGORIES.find(x => x.slug === 'otkachka-septika') ?? CATEGORIES[0], c.slug)} className="pill">{c.name}</Link>)}</p>
-      </section>
     </>
   )
 }

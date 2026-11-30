@@ -3,6 +3,7 @@ import { Category, City, CITIES, KIND_LABEL, catHref } from '@/lib/catalog'
 import { Partner } from '@/lib/store'
 import { PartnerCard } from './PartnerCard'
 import { AdBanner } from './AdBanner'
+import { plural } from './CatCard'
 import { OrderWizard } from './OrderWizard'
 import { jsonLd, faqSchema, breadcrumbs } from '@/lib/schema'
 
@@ -41,15 +42,15 @@ export function CatalogView({ cat, city, partners, q = '', page = 1, pages = 1, 
             </form>
           )}
           {q && <p className="muted small">Найдено: {found ?? partners.length}{all ? ` из ${all}` : ''}</p>}
+          {partners.length > 0 && <p className="muted small">{all ?? partners.length} {plural(all ?? partners.length)} · ответ в чате · без предоплаты</p>}
           {partners.length ? (
             <div className="plist">
               {partners.map((p, i) => (
                 <div key={p.id} className="plist-i">
                   <PartnerCard p={p} />
-                  {i === 1 && <AdBanner slot="wide" seed={`${path}-inline`} />}
                 </div>
               ))}
-              {partners.length < 2 && <AdBanner slot="wide" seed={`${path}-inline`} />}
+              <AdBanner slot="wide" seed={`${path}-inline`} />
               {pages > 1 && (
                 <nav className="pager" aria-label="Страницы">
                   {page > 1 ? <Link className="btn ghost sm" href={href(page - 1)} rel="prev">← Назад</Link> : <span />}
@@ -73,7 +74,6 @@ export function CatalogView({ cat, city, partners, q = '', page = 1, pages = 1, 
         </div>
         <aside className="cat-aside">
           <OrderWizard cat={cat.slug} city={city?.slug} title="Получить предложения" />
-          <AdBanner slot="side" seed={`${path}-side`} />
         </aside>
       </div>
       <h2>Другие районы</h2>
