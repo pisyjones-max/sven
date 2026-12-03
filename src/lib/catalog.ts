@@ -8,6 +8,8 @@ export interface Category {
   lead: number // стоимость лида, ₽ (для начисления)
   blurb: string
   hot?: boolean // быстрые ходовые услуги: с них начинаем
+  months?: number[] // месяцы сезона, если нет, то круглый год
+  peak?: number[] // пиковые месяцы
 }
 
 export const CATEGORIES: Category[] = [
