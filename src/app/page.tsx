@@ -10,7 +10,10 @@ import { Scroller } from '@/components/Scroller'
 export const revalidate = 60
 
 export default async function Home() {
-  const stats = catStats(await listPublicPartners().catch(() => []))
+  const pub = await listPublicPartners().catch(() => [])
+  const stats = catStats(pub)
+  // каталог исполнителей: считаем всех, включая импортированных (catStats берёт только подтверждённых)
+  const kat = catsOfKindSorted('katalog').map(c => ({ c, n: pub.filter(p => p.cats.includes(c.slug)).length })).filter(x => x.n > 0)
   const hot = hotNow()
   let now = activeNow().slice(0, 6)
   if (now.length < 3) now = [...now, ...hot.filter(c => !now.some(n => n.slug === c.slug))].slice(0, Math.max(6, now.length)).slice(0, 6)
@@ -64,6 +67,16 @@ export default async function Home() {
             <Link href={`/${KIND_LABEL.uslugi.path}`}>Все услуги →</Link>
           </div>
           <Scroller>{others.map(c => card(c))}</Scroller>
+        </section>
+      )}
+
+      {kat.length > 0 && (
+        <section>
+          <div className="sec-head">
+            <h2>Каталог исполнителей</h2>
+            <Link href={`/${KIND_LABEL.katalog.path}`}>Весь каталог →</Link>
+          </div>
+          <Scroller>{kat.map(({ c, n }) => <CatCard key={c.slug} cat={c} count={n} rating={null} />)}</Scroller>
         </section>
       )}
 
