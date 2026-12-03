@@ -6,12 +6,14 @@ import { SearchBox } from '@/components/SearchBox'
 import { OrderWizard } from '@/components/OrderWizard'
 import { CatCard } from '@/components/CatCard'
 import { Scroller } from '@/components/Scroller'
+import { PartnerCard } from '@/components/PartnerCard'
 
 export const revalidate = 60
 
 export default async function Home() {
   const pub = await listPublicPartners().catch(() => [])
   const stats = catStats(pub)
+  const feat = pub.filter(x => x.featured && x.featured.until > Date.now())
   // каталог исполнителей: считаем всех, включая импортированных (catStats берёт только подтверждённых)
   const kat = catsOfKindSorted('katalog').map(c => ({ c, n: pub.filter(p => p.cats.includes(c.slug)).length })).filter(x => x.n > 0)
   const hot = hotNow()
@@ -38,6 +40,15 @@ export default async function Home() {
           </ul>
         </div>
       </section>
+
+      {feat.length > 0 && (
+        <section>
+          <div className="sec-head">
+            <h2>Партнёры</h2>
+          </div>
+          <Scroller>{feat.map(x => <PartnerCard key={x.id} p={x} />)}</Scroller>
+        </section>
+      )}
 
       <section>
         <div className="sec-head">
