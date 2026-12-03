@@ -1,0 +1,7 @@
+// Фото исполнителя из Яндекс Услуг: в базе ссылка без размера, отдаётся только вариант /orig
+export function avatarSrc(p: { ext?: { avatar?: string } }): string | null {
+  const a = p.ext?.avatar
+  if (!a || !/^https:\/\/avatars\.mds\.yandex\.net[:/]/.test(a)) return null
+  const u = a.replace(':443', '')
+  return u.endsWith('/orig') ? u : `${u}/orig`
+}

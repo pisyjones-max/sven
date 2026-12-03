@@ -16,6 +16,7 @@ import { TrustBadges } from '@/components/TrustBadges'
 import { formatPhone } from '@/lib/phone'
 import { SITE_URL } from '@/lib/site'
 import { jsonLd } from '@/lib/schema'
+import { avatarSrc } from '@/lib/avatar'
 
 export const revalidate = 60
 type P = { params: Promise<{ slug: string }> }
@@ -51,6 +52,7 @@ export default async function PartnerPage({ params }: P) {
       <Ph seed={p.slug} icon={icon} cat={main?.slug} label={main?.title} className="hero-ph" hero />
       <div className="pp-grid">
         <div>
+          {avatarSrc(p) && <img src={avatarSrc(p)!} alt={p.name} width={96} height={96} loading="lazy" referrerPolicy="no-referrer" style={{ borderRadius: '50%', objectFit: 'cover' }} />}
           <h1>{p.name}</h1>
           <p className="muted">
             {city?.name}{p.since ? ` · работаем с ${p.since} года` : ''}{p.price ? ` · ${p.price}` : ''}
