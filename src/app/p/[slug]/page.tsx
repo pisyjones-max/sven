@@ -16,7 +16,7 @@ import { TrustBadges } from '@/components/TrustBadges'
 import { formatPhone } from '@/lib/phone'
 import { SITE_URL } from '@/lib/site'
 import { jsonLd } from '@/lib/schema'
-import { avatarSrc } from '@/lib/avatar'
+import { avatarSrc, portfolioCover } from '@/lib/avatar'
 
 export const revalidate = 60
 type P = { params: Promise<{ slug: string }> }
@@ -67,6 +67,19 @@ export default async function PartnerPage({ params }: P) {
           {p.desc && <p className="lead-text">{p.desc}</p>}
           <p className="tags">{cats.map(c => <Link key={c.slug} href={catHref(c)}><i>{c.title}</i></Link>)}</p>
           {p.ext?.specs && <p className="tags">{p.ext.specs.slice(0, 12).map(sp => <i key={sp}>{sp}</i>)}</p>}
+          {p.ext?.portfolio && p.ext.portfolio.length > 0 && (
+            <>
+              <h2>Работы</h2>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(150px,1fr))', gap: 8 }}>
+                {p.ext.portfolio.slice(0, 6).map((w, i) => (
+                  <figure key={i} style={{ margin: 0 }}>
+                    {portfolioCover(w.cover) && <img src={portfolioCover(w.cover)!} alt={w.title} loading="lazy" referrerPolicy="no-referrer" style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', borderRadius: 8 }} />}
+                    <figcaption className="muted small">{w.title}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </>
+          )}
 
           {p.loyalty && (
             <div className="card loy-card">
